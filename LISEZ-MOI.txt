@@ -1,0 +1,10 @@
+EXPLORATEURS ACADEMY V6.2 — GitHub Pages
+
+1. Avant migration, exporter la sauvegarde et conserver séparément le JSON de la banque de questions. Les données de localhost ne migrent pas automatiquement.
+2. Créer un dépôt public explorateurs-academy sur GitHub. Ne publier aucune donnée d’élève, sauvegarde, photo ou banque privée. Importer les fichiers de ce dossier à la racine du dépôt, pas le dossier lui-même. Le fichier .nojekyll est facultatif pour ces fichiers statiques.
+3. Settings > Pages > Build and deployment > Deploy from a branch > main > / (root) > Save. Attendre la publication et ouvrir l’adresse indiquée par GitHub Pages.
+4. Sur le site HTTPS, importer la banque et restaurer la sauvegarde localement si nécessaire. Pour les tests, utiliser des données fictives.
+5. Activer QR et OpenCV en ligne, effectuer un scan, préparer le mode hors connexion, puis tester à nouveau sans Internet. Installer via Chrome ou Safari > Partager > Sur l’écran d’accueil sur iPad.
+6. Test local Mac : python3.14 -m http.server 8000 --bind 127.0.0.1 ; ouvrir http://localhost:8000. Ctrl+C pour arrêter.
+
+Le scanner est inchangé. Les bibliothèques externes restent nécessaires au premier chargement. Le cache peut être effacé par le navigateur. Les données restent locales à chaque navigateur et adresse ; pas de synchronisation. Les tests sur GitHub Pages et tablettes restent à effectuer.
