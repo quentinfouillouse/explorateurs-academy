@@ -1,0 +1,19 @@
+'use strict';
+function universalSheetsPage(){
+ clear('Fiches de réponses universelles');
+ el('p','Profils fictifs uniquement. Aucun exercice ni mission sur les fiches.');
+ const people=activePeople(), selected=new Set(people.map(p=>p.id));
+ const controls=el('section','');controls.className='badge-controls';
+ function filter(label,key){const s=document.createElement('select');s.setAttribute('aria-label',label);s.add(new Option(label,''));for(const v of new Set(people.map(p=>p[key]).filter(Boolean)))s.add(new Option(v,v));controls.append(s);return s;}
+ const team=filter('Toutes les équipes','team'),level=filter('Tous les niveaux','level');
+ const copies=field('Exemplaires par élève','number');copies.min=1;copies.max=50;copies.step=1;copies.value=1;
+ const list=el('section',''),status=el('p',''),preview=el('section','');preview.className='universal-preview';status.setAttribute('role','status');let generation=0;
+ function visible(){return people.filter(p=>(!team.value||p.team===team.value)&&(!level.value||p.level===level.value));}
+ function count(){const n=Number(copies.value);return Number.isInteger(n)&&n>=1&&n<=50?n:0;}
+ function invalidate(){generation++;preview.replaceChildren();printButton.disabled=true;generate.disabled=!selected.size||!count()||selected.size*count()>1000;status.textContent=selected.size+' profil(s) — '+selected.size*count()+' fiche(s) — '+selected.size*count()+' page(s) A4 (maximum 1000 fiches).';}
+ function render(){list.replaceChildren();for(const p of visible()){const l=el('label',p.name,list),c=document.createElement('input');c.type='checkbox';c.checked=selected.has(p.id);l.prepend(c);c.onchange=()=>{c.checked?selected.add(p.id):selected.delete(p.id);invalidate()};}invalidate();}
+ function control(text,fn){const b=el('button',text,controls);b.className='secondary';b.onclick=fn;}
+ control('Sélectionner les profils affichés',()=>{visible().forEach(p=>selected.add(p.id));render()});control('Toute la classe',()=>{people.forEach(p=>selected.add(p.id));render()});control('Tout désélectionner',()=>{selected.clear();render()});team.onchange=level.onchange=render;copies.oninput=invalidate;
+ const generate=btn('Générer les fiches',async()=>{const token=++generation,n=count();if(!n||!selected.size||selected.size*n>1000)return;preview.replaceChildren();printButton.disabled=true;generate.disabled=true;status.textContent='Préparation…';try{if(!window.qrcode)await (badgeLibrary??=lib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js').catch(e=>{badgeLibrary=null;throw e}));if(token!==generation||!preview.isConnected)return;let page,index=0;for(const p of people.filter(p=>selected.has(p.id))){const q=qrcode(0,'M');q.addData('EA72:'+p.id);q.make();for(let i=0;i<n;i++){index++;page=el('div','',preview);page.className='universal-page';const card=el('article','',page);card.className='universal-sheet';const head=el('div','',card);head.className='universal-head';const qr=el('div','',head);qr.className='universal-qr';qr.innerHTML=q.createSvgTag(5,20);const info=el('div','',head);el('strong','Explorateur Academy',info);el('div',p.name,info);el('small',[p.level,p.team].filter(Boolean).join(' · '),info);el('small','Une seule réponse par question.',info);const grid=el('div','',card);grid.className='universal-grid';grid.innerHTML=universalSVG();}}status.textContent=index+' fiches — '+index+' pages A4';printButton.disabled=false;}catch(e){if(token===generation){preview.replaceChildren();status.textContent='Génération impossible. Vérifiez la connexion et réessayez.';}}finally{if(token===generation)generate.disabled=false;}});
+ const printButton=btn('Imprimer / Enregistrer en PDF',()=>{document.body.classList.add('printing-universal');try{window.print()}finally{document.body.classList.remove('printing-universal')}});printButton.disabled=true;back(menu);render();
+}
