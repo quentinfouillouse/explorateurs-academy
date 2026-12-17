@@ -9,6 +9,8 @@ function commitPeople(people){const previous=db.people;db.people=people;if(!save
 function profilePage(){
  clear('Gestion élèves / parents');el('p','Profils fictifs uniquement. Les identifiants et historiques sont conservés.');
  btn('Ajouter un profil fictif',()=>profileForm(null));
+ btn('Ajouter une classe fictive de 22 profils',demoClassPage,true);
+ btn('Importer une liste de profils fictifs',bulkProfilesPage,true);
  const search=field('Rechercher un profil');const filters=el('section','');filters.className='profile-filters';
  function filter(label,values){const l=el('label',label,filters),s=document.createElement('select');s.add(new Option('Tous',''));for(const v of values)s.add(new Option(v,v));l.append(s);return s;}
  const team=filter('Équipe',[...new Set(db.people.map(p=>p.team).filter(Boolean))].sort());

@@ -1,5 +1,94 @@
-Explorateur Academy V7.4.4.1
-Prototype local, profils fictifs uniquement.
-Sélectionner matière, sous-domaine, mission et fiche dans Scanner. Présenter la fiche entière. QR et ArUco sont lus sur la même capture. Après correction, relancer manuellement la fiche suivante.
-Serveur : python3.14 -m http.server 7402 --bind 127.0.0.1
-Conserver le même port que la version précédente pour les données locales.
+EXPLORATEUR ACADEMY — V7.4.4.1.1
+Persistance et sauvegarde des données fictives
+
+IMPORTANT
+Prototype de démonstration uniquement. Aucun nom réel, identifiant académique,
+résultat réel, renseignement parental ou autre donnée personnelle.
+La connexion de démonstration DEMO / demo n'est pas une authentification sécurisée.
+Pas de synchronisation automatique, ni de stockage distant.
+
+1. AVANT LA MISE À JOUR
+Ouvrir l'ancienne version à son adresse habituelle, sur le navigateur et
+l'appareil où les profils ont été saisis. Dans Espace Enseignant > Exporter les
+résultats, choisir Sauvegarde JSON. Conserver le fichier téléchargé à part.
+Ne pas effacer les données du site, ni désinstaller l'application avant cela.
+
+2. INSTALLATION LOCALE (Mac)
+Décompresser l'archive, ouvrir Terminal, taper cd suivi d'un espace,
+puis glisser LE DOSSIER Explorateur_Academy_V7_4_4_1_1 (pas index.html).
+Valider. Arrêter le serveur précédent si nécessaire avec Ctrl+C dans
+son Terminal. Lancer :
+    python3.14 -m http.server 7402 --bind 127.0.0.1
+Ouvrir http://127.0.0.1:7402
+Si les données précédentes ont été créées sous http://localhost:7402,
+utiliser exactement cette adresse ; de même pour un autre port précédent.
+Le stockage dépend du protocole, du nom d'hôte, du port, du navigateur,
+du profil de navigateur et de l'appareil (pas du nom du dossier).
+Ce serveur lié à 127.0.0.1 est uniquement accessible sur le Mac.
+Pour tablette : utiliser la même adresse HTTPS GitHub Pages habituelle
+en mettant à jour les fichiers du même dépôt. Ne publier aucun fichier JSON
+contenant des données de travail. Ne pas ouvrir index.html directement.
+Vérifier la version V7.4.4.1.1 en pied de page.
+
+3. GESTION DES DONNÉES (Espace Enseignant)
+- Télécharger une sauvegarde JSON complète : profils, identifiants QR,
+  équipes, missions, fiches, corrigés, attributions, tentatives et points.
+- Restaurer : choisir un fichier JSON (ancien ou nouveau), vérifier le
+  résumé et confirmer. La restauration remplace les données, ne les fusionne
+  pas. Une copie de l'état local précédent est conservée si elle existe.
+- Historique : jusqu'à 3 états précédents (budget max. 600 000 caractères
+  pour cet historique, sous réserve d'espace local disponible). En cas
+  d'échec de journalisation, l'état courant peut tout de même être enregistré.
+  Une restauration qui ne peut sauvegarder l'état à remplacer est refusée.
+- Classe fictive : ajoute 22 avatars de test (Explorateur 01 à 22,
+  11 CM1 / 11 CM2 ; 8 Eau / 7 Terre / 7 Air).
+  Garde tous les profils actuels, y compris le profil démo initial.
+  Cliquer de nouveau n'ajoute pas les profils déjà présents ; leurs IDs
+  restent stables même si leur nom ou leur équipe a été modifié.
+- Import collectif : ajouter 1 à 200 profils fictifs en texte ou CSV
+  simple séparé par des points-virgules (sans champs entre guillemets).
+  Exemple : Explorateur;A01;CM1;Classe démo;Eau
+  Les doublons sont ignorés (nom affiché et classe, sans tenir compte
+  des accents, de la casse et des espaces multiples). Les profils existants
+  ne sont pas modifiés dans l'import collectif.
+- Les QR des fiches universelles existantes restent utilisables si les
+  identifiants correspondants sont retrouvés ou restaurés et actifs.
+
+4. TRANSFERT VERS LA TABLETTE OU VERS UNE NOUVELLE VERSION
+Exporter le JSON sur l'appareil source puis le transférer localement.
+Sur l'appareil cible : Espace Enseignant > Gestion des données >
+Restaurer une sauvegarde JSON. Contrôler les compteurs. Ne pas mélanger
+deux historiques simultanément : toute restauration remplace la base.
+Garder un export indépendant avant chaque changement de version.
+Le stockage navigateur peut être supprimé ou évincé ; l'historique local
+ne remplace pas un fichier de sauvegarde indépendant.
+Ne pas effacer les données du navigateur pour résoudre un problème de cache.
+Si besoin, actualiser la page en ligne, fermer puis rouvrir ; préparer les
+bibliothèques hors connexion de nouveau si le scanner en a besoin.
+
+5. TESTS À EFFECTUER SUR MAC ET TABLETTE
+[ ] Ouvrir la V7.4.4.1.1 et vérifier son numéro en pied de page.
+[ ] Retrouver les anciens profils à l'adresse précédente.
+[ ] Afficher les compteurs dans Gestion des données.
+[ ] Ajouter la classe fictive de 22 profils.
+[ ] Vérifier noms fictifs, niveaux et équipes (8/7/7).
+[ ] Recliquer : aucun doublon.
+[ ] Modifier un profil, vérifier que le QR déjà imprimé fonctionne.
+[ ] Importer 2 profils fictifs puis réimporter la même liste : aucun doublon.
+[ ] Attribuer une mission et scanner une fiche universelle fictive.
+[ ] Vérifier les résultats, actualiser puis fermer et rouvrir le navigateur.
+[ ] Télécharger un JSON.
+[ ] Refuser un JSON invalide sans modifier les profils.
+[ ] Sur l'autre appareil, restaurer le fichier valide après vérification.
+[ ] Vérifier profils, missions, résultats et QR de la fiche existante.
+[ ] Restaurer un état antérieur à partir de l'historique (avec sauvegarde).
+[ ] Vérifier le scanner QR/ArUco, les deux caméras et le hors connexion.
+
+6. CONTRÔLES AUTOMATISÉS DU CODE
+node tests/persistence.test.cjs : 10 tests de données réussis.
+node tests/navigation.test.cjs : parcours UI testé sur DOM simulé.
+tests/interface.test.cjs : scénario Playwright optionnel (serveur local
+sur le port 7402 et installation Playwright + Chromium complète requis).
+Ce dernier n'a pas pu être exécuté ici, Chromium indisponible.
+Aucun test physique de caméra ni essai sur tablette n'a été effectué ici.
+Scanner, QR, fiches universelles, missions et moteur ArUco inchangés.

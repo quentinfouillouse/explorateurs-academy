@@ -18,3 +18,5 @@ input[type=checkbox]{width:auto;margin:8px} @media print{header,footer,#notice,b
 
 .universal-page{max-width:194mm;width:100%;margin:auto}.universal-sheet{border:0}.universal-qr{width:32mm}.universal-grid{max-width:176mm;margin:auto}.universal-head{font-size:16px;min-height:34mm}
 @media print{body.printing-universal .universal-sheet{border:0;padding:2mm}body.printing-universal .universal-head{font-size:14pt;min-height:34mm}body.printing-universal .universal-page{break-inside:avoid}body.printing-universal .universal-grid{max-width:176mm}}
+
+textarea{font:inherit;width:100%;padding:12px;border:1px solid #a9b9a5;border-radius:8px;resize:vertical;background:white;color:#244b36}#screen article button{margin-top:8px}#screen small{overflow-wrap:anywhere}
